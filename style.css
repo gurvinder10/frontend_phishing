@@ -1,0 +1,621 @@
+:root {
+    --primary-blue: #3b82f6;
+    --primary-green: #22c55e;
+    --accent-pink: #ec4899;
+    --accent-purple: #8b5cf6;
+
+    /* Light Mode Variables */
+    --bg-main-light: #ffffff;
+    --bg-card-light: #f0f4f9;
+    --text-color-light: #1f2937;
+    --border-color-light: #d1d5db;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+
+    /* Dark Mode Variables (Default for this design) */
+    --bg-main-dark: #121212;
+    --bg-card-dark: #1e1e1e;
+    --text-color-dark: #e0e0e0;
+    --border-color-dark: #3a3a3a;
+    --shadow-dark: rgba(0, 0, 0, 0.5);
+
+    /* Common Variables */
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* -------------------- THEME STYLES -------------------- */
+
+/* Light Mode Setup (Day Mode) */
+body.light-mode {
+    background-color: var(--bg-main-light);
+    color: var(--text-color-light);
+}
+
+.light-mode header,
+.light-mode footer,
+.light-mode .step-card,
+.light-mode .scan-area,
+.light-mode .tool-card,
+.light-mode .feature-card {
+    background-color: var(--bg-card-light);
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+.light-mode .justification-box {
+    background-color: white;
+    border-color: var(--border-color-light);
+}
+
+.light-mode .input-container input {
+    background-color: white;
+    color: var(--text-color-light);
+}
+
+.light-mode .sub-heading {
+    color: #6b7280;
+}
+
+.light-mode nav a {
+    color: var(--text-color-light);
+}
+
+/* --- LIGHT MODE DEFAULT COLORFUL BORDERS (NEW) --- */
+.light-mode .step-card,
+.light-mode .url-scan-area,
+.light-mode .tool-card,
+.light-mode .feature-card {
+    /* Base border color set here for light mode */
+    border-width: 2px; /* Ensure border is visible */
+}
+
+/* 1. Steps Container Default Colors (Day Mode) */
+.light-mode .steps-container .step-card:nth-child(1) { border-color: var(--primary-blue); }
+.light-mode .steps-container .step-card:nth-child(2) { border-color: var(--primary-green); }
+.light-mode .steps-container .step-card:nth-child(3) { border-color: var(--accent-purple); }
+
+/* 2. Scanner Area Default Colors (Day Mode) */
+.light-mode .url-scan-area { border-color: var(--primary-blue); }
+.light-mode .other-scans-area .tool-card:nth-child(1) { border-color: var(--accent-pink); }
+.light-mode .other-scans-area .tool-card:nth-child(2) { border-color: var(--accent-purple); }
+
+/* 3. Features Grid Default Colors (Day Mode) */
+.light-mode .features-grid .feature-card:nth-child(1) { border-color: var(--primary-blue); }
+.light-mode .features-grid .feature-card:nth-child(2) { border-color: var(--primary-green); }
+.light-mode .features-grid .feature-card:nth-child(3) { border-color: var(--accent-pink); }
+.light-mode .features-grid .feature-card:nth-child(4) { border-color: var(--accent-purple); }
+
+
+/* --- LIGHT MODE HOVER GLOW EFFECT (Day Mode) --- */
+.light-mode .step-card:hover,
+.light-mode .url-scan-area:hover,
+.light-mode .tool-card:hover,
+.light-mode .feature-card:hover {
+    transform: translateY(-5px); /* Common hover lift */
+}
+
+.light-mode .step-card:nth-child(1):hover,
+.light-mode .url-scan-area:hover,
+.light-mode .features-grid .feature-card:nth-child(1):hover {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.6); /* Blue Glow */
+}
+.light-mode .step-card:nth-child(2):hover,
+.light-mode .features-grid .feature-card:nth-child(2):hover {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); /* Green Glow */
+}
+.light-mode .features-grid .feature-card:nth-child(3):hover,
+.light-mode .tool-card:nth-child(1):hover {
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.6); /* Pink Glow */
+}
+.light-mode .step-card:nth-child(3):hover,
+.light-mode .features-grid .feature-card:nth-child(4):hover,
+.light-mode .tool-card:nth-child(2):hover {
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.6); /* Purple Glow */
+}
+
+/* Dark Mode class (Night Mode) */
+body.dark-mode {
+    background-color: var(--bg-main-dark);
+    color: var(--text-color-dark);
+}
+
+.dark-mode header,
+.dark-mode footer,
+.dark-mode .step-card,
+.dark-mode .scan-area,
+.dark-mode .tool-card,
+.dark-mode .feature-card {
+    background-color: var(--bg-card-dark);
+    box-shadow: 0 10px 30px var(--shadow-dark);
+}
+
+.dark-mode .sub-heading {
+    color: #a0aec0;
+}
+
+/* --- Dark Mode Default Colorful Borders (Already Present) --- */
+/* The default border-color styles further down handle this for Dark Mode */
+
+/* --- Dark Mode Neon Glow on Hover --- */
+.dark-mode .step-card:nth-child(1):hover,
+.dark-mode .url-scan-area:hover,
+.dark-mode .features-grid .feature-card:nth-child(1):hover {
+    box-shadow: 0 0 15px var(--primary-blue), 0 0 25px rgba(59, 130, 246, 0.5);
+}
+.dark-mode .step-card:nth-child(2):hover,
+.dark-mode .features-grid .feature-card:nth-child(2):hover {
+    box-shadow: 0 0 15px var(--primary-green), 0 0 25px rgba(34, 197, 94, 0.5);
+}
+.dark-mode .features-grid .feature-card:nth-child(3):hover,
+.dark-mode .tool-card:nth-child(1):hover {
+    box-shadow: 0 0 15px var(--accent-pink), 0 0 25px rgba(236, 72, 153, 0.5);
+}
+.dark-mode .step-card:nth-child(3):hover,
+.dark-mode .features-grid .feature-card:nth-child(4):hover,
+.dark-mode .tool-card:nth-child(2):hover {
+    box-shadow: 0 0 15px var(--accent-purple), 0 0 25px rgba(139, 92, 246, 0.5);
+}
+
+
+/* -------------------- LAYOUT & COMPONENTS -------------------- */
+
+/* Common Card Styling (applies to both modes) */
+.step-card, .scan-area, .tool-card, .feature-card {
+    border: 2px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+/* Glitch Effect on Main Heading */
+.hero-section .main-heading {
+    font-size: 3.8em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+    text-shadow: 
+        1px 0 0 var(--primary-blue), 
+        -1px 0 0 var(--accent-pink),
+        0 2px 0 var(--primary-green);
+}
+.light-mode .hero-section .main-heading {
+    text-shadow: 
+        1px 0 0 #0056b3,
+        -1px 0 0 #c70068,
+        0 2px 0 #159f42;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.dark-mode header {
+    box-shadow: 0 2px 10px var(--shadow-dark);
+}
+.light-mode header {
+    box-shadow: 0 2px 10px var(--shadow-light);
+}
+
+#scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-speed);
+}
+
+nav a:hover {
+    color: var(--primary-blue) !important;
+}
+
+.cta-button {
+    background-color: var(--primary-blue);
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.theme-toggle-button {
+    background: none;
+    border: 2px solid;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dark-mode .theme-toggle-button {
+    border-color: var(--border-color-dark);
+    color: var(--text-color-dark);
+}
+.light-mode .theme-toggle-button {
+    border-color: var(--border-color-light);
+    color: var(--text-color-light);
+}
+
+main {
+    padding: 20px 5%;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.sub-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 100px 0;
+}
+
+.cta-buttons {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.button {
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s;
+}
+
+.button.primary {
+    background: linear-gradient(45deg, var(--primary-blue), #2563eb);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.button.secondary {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    box-shadow: none;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.how-it-works-section, .scanner-section, .features-section {
+    padding: 80px 0;
+}
+
+/* How It Works Section */
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    text-align: center;
+    position: relative;
+}
+
+.step-card {
+    position: relative;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 300px;
+    z-index: 1;
+}
+
+/* Default Colors (Applied to both, but overridden by specific .light-mode styles) */
+.steps-container .step-card:nth-child(1) {
+    border-color: var(--primary-blue);
+}
+.steps-container .step-card:nth-child(2) {
+    border-color: var(--primary-green);
+}
+.steps-container .step-card:nth-child(3) {
+    border-color: var(--accent-purple);
+}
+
+.step-emoji {
+    font-size: 3em;
+    margin: 0 auto 20px;
+}
+
+/* Scanner Section */
+.scanner-interface {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.scan-area {
+    flex: 1;
+    padding: 40px;
+    border-radius: 12px;
+    min-width: 300px;
+}
+
+.other-scans-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: auto;
+    border-color: transparent !important;
+}
+
+.url-scan-area {
+    flex: 2;
+    border-color: var(--primary-blue);
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#userInput {
+    flex-grow: 1;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.dark-mode #userInput {
+    background-color: var(--bg-card-dark);
+    border-color: var(--border-color-dark);
+    color: var(--text-color-dark);
+}
+.light-mode #userInput {
+    background-color: white;
+    border-color: var(--border-color-light);
+    color: var(--text-color-light);
+}
+
+#checkButton {
+    padding: 15px 30px;
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+#checkButton:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px) scale(1.02);
+}
+
+.result-section {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    display: none;
+    text-align: center;
+}
+
+.result-section.scanning {
+    display: block !important;
+    border: 2px dashed var(--accent-purple);
+}
+
+.result-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.risk-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#statusIcon {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+#statusText {
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.justification-box {
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid;
+    width: 100%;
+    text-align: left;
+}
+
+.tool-card {
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Default Colors (Applied to both, but overridden by specific .light-mode styles) */
+.other-scans-area .tool-card:nth-child(1) {
+    border-color: var(--accent-pink);
+}
+.other-scans-area .tool-card:nth-child(2) {
+    border-color: var(--accent-purple);
+}
+
+.tool-card h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+    color: var(--primary-blue);
+}
+
+.upload-button {
+    padding: 10px 20px;
+    background-color: var(--accent-pink);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: transform 0.3s;
+}
+
+#voiceScanButton {
+    padding: 10px 20px;
+    background-color: var(--accent-purple);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: transform 0.3s;
+}
+
+.upload-button:hover, #voiceScanButton:hover {
+    transform: translateY(-2px);
+}
+
+.scan-status {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Features Section */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Default Colors (Applied to both, but overridden by specific .light-mode styles) */
+.features-grid .feature-card:nth-child(1) {
+    border-color: var(--primary-blue);
+}
+.features-grid .feature-card:nth-child(2) {
+    border-color: var(--primary-green);
+}
+.features-grid .feature-card:nth-child(3) {
+    border-color: var(--accent-pink);
+}
+.features-grid .feature-card:nth-child(4) {
+    border-color: var(--accent-purple);
+}
+
+.feature-emoji {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 1px solid;
+}
+.dark-mode footer {
+    border-color: var(--border-color-dark);
+}
+.light-mode footer {
+    border-color: var(--border-color-light);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .scanner-interface {
+        flex-direction: column;
+    }
+}
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-section .main-heading {
+        font-size: 2.5em;
+    }
+    .cta-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    header {
+        flex-direction: column;
+    }
+    nav ul {
+        margin-top: 10px;
+    }
+}

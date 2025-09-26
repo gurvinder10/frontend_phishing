@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - AI Cyber Shield</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+
+    <header>
+        <div class="logo">PhishGuard AI</div>
+        <nav>
+            <ul>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#scanner">Scanner</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#" class="cta-button">Get Started</a></li>
+                <li><button id="theme-toggle" class="theme-toggle-button">☀️</button></li>
+            </ul>
+        </nav>
+        <div id="scroll-progress"></div> </header>
+
+    <main>
+        <section class="hero-section">
+            <h1 class="main-heading">PhishGuard: Your AI-Powered Cyber Shield.</h1>
+            <p class="sub-heading">Defend yourself from phishing and fraud with our AI-powered security scanner. Get instant risk ratings and clear insights to stay safe online.</p>
+            <div class="cta-buttons">
+                <a href="#scanner" class="button primary">Try Scanner Now →</a>
+                <a href="#" class="button secondary">Watch Demo 👁️</a>
+            </div>
+        </section>
+
+        <section class="how-it-works-section" id="how-it-works">
+            <h2>Our Three-Step Security Check</h2>
+            <p class="sub-heading">Simple, fast, and effective analysis to keep you safe.</p>
+            <div class="steps-container">
+                <div class="step-card">
+                    <span class="step-emoji">📄</span>
+                    <h3>Input Suspicious Content</h3>
+                    <p>Paste a suspicious link, message, or upload a document for a quick scan.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-emoji">🤖</span>
+                    <h3>Advanced AI Analysis</h3>
+                    <p>Our advanced AI and threat intelligence engines analyze the content in seconds.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-emoji">🛡️</span>
+                    <h3>Get Instant Verdict</h3>
+                    <p>Receive a clear risk rating with a detailed explanation and safety recommendations.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="scanner-section" id="scanner">
+            <h2>PhishGuard Scanner</h2>
+            <p class="sub-heading">Analyze suspicious links and documents in real-time.</p>
+            <div class="scanner-interface">
+                <div class="scan-area url-scan-area">
+                    <h3>Link & Message Analysis</h3>
+                    <div class="input-container">
+                        <input type="text" id="userInput" placeholder="Paste a URL or message..." value="https://secure-bank-login.biz/verify">
+                        <button id="checkButton">Scan</button>
+                    </div>
+                    <div class="result-section" id="resultSection">
+                        <div class="result-box">
+                            <div class="risk-rating">
+                                <span id="statusIcon" class="animated-icon"></span>
+                                <p id="statusText">Awaiting input...</p>
+                            </div>
+                            <div class="justification-box">
+                                <p id="justification">Paste a link or message to get a detailed analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-area other-scans-area">
+                    <div class="tool-card file-drop-area">
+                        <h3>Document Scan</h3>
+                        <p>Drag & drop a file to check for embedded threats.</p>
+                        <input type="file" id="fileInput" hidden>
+                        <button class="upload-button">Upload File</button>
+                        <p id="fileStatus" class="scan-status"></p>
+                    </div>
+                    <div class="tool-card voice-scan-area">
+                        <h3>Voice Analysis</h3>
+                        <p>Detect AI-generated or malicious voice recordings.</p>
+                        <button id="voiceScanButton">Start Analysis</button>
+                        <p id="voiceStatus" class="scan-status"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <h2>Features Designed for Your Security</h2>
+            <p class="sub-heading">Our AI-powered platform provides multi-layered security analysis to keep you safe from digital threats.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-emoji">✉️</span>
+                    <h3>Email & SMS Analysis</h3>
+                    <p>AI-powered detection of phishing attempts, suspicious patterns, and social engineering tactics.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">💼</span>
+                    <h3>Fraudulent Offer Verification</h3>
+                    <p>Scan job offers and documents to detect fake entities, scams, and fraudulent promises.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">🔗</span>
+                    <h3>Link & Attachment Scanner</h3>
+                    <p>Analyze URLs and file attachments in real-time for malware, phishing sites, and security threats.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">🏢</span>
+                    <h3>Entity & Company Verification</h3>
+                    <p>Validate company authenticity by cross-referencing with trusted business databases and registries.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 PhishGuard AI. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
